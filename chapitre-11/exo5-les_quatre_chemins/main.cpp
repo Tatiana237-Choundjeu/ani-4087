@@ -18,22 +18,27 @@ int main() {
 
         int chargees = 0;
         int liberees = 0;
+
         bool bibliothequeChargee = false;
         bool pointEntree = false;
-        bool backendOpenXR = false;
+        bool variableChargee = false;
+
         string source;
 
         if (D == "SIMULATEUR") {
             cout << i << " BACKEND SIMULATEUR DEMANDE\n";
         } else {
-            // 1. Tentative avec la variable d'environnement
+
+            // 1. Variable d'environnement
             if (V != "-") {
                 if (V == "ABSENT") {
                     cout << i << " VARIABLE IGNOREE\n";
                 } else {
                     cout << i << " VARIABLE CHARGEE\n";
+
                     chargees++;
                     bibliothequeChargee = true;
+                    variableChargee = true;
 
                     if (V == "BON") {
                         pointEntree = true;
@@ -46,12 +51,15 @@ int main() {
                 }
             }
 
-            // 2. Tentative avec le loader standard
-            if (!bibliothequeChargee && !pointEntree) {
+            // 2. Loader standard
+            // Il est essayé uniquement si la variable n'a rien chargé.
+            if (!variableChargee && !bibliothequeChargee) {
+
                 if (L == "ABSENT") {
                     cout << i << " LOADER ABSENT\n";
                 } else if (L != "-") {
                     cout << i << " LOADER CHARGE\n";
+
                     chargees++;
                     bibliothequeChargee = true;
 
@@ -81,10 +89,9 @@ int main() {
                 }
             }
 
-            // 4. Activation du backend OpenXR
+            // 4. Activation du backend
             if (pointEntree) {
                 cout << i << " BACKEND OPENXR " << source << "\n";
-                backendOpenXR = true;
 
                 if (B == "NON") {
                     cout << i << " LIAISON ECHOUEE\n";
@@ -93,9 +100,15 @@ int main() {
                         liberees++;
                         bibliothequeChargee = false;
                     }
-
-                    backendOpenXR = false;
+                } else {
+                    // Liaison réussie
+                    pointEntree = true;
                 }
+
+                if (B == "NON") {
+                    pointEntree = false;
+                }
+
             } else {
                 cout << i << " BACKEND INDISPONIBLE\n";
 
@@ -106,8 +119,8 @@ int main() {
             }
         }
 
-        // 5. Choix du niveau final
-        if (backendOpenXR) {
+        // 5. Niveau final
+        if (pointEntree && B == "OUI" && D == "OPENXR") {
             cout << i << " NIVEAU 1 CASQUE\n";
         } else if (G == "OUI") {
             cout << i << " NIVEAU 2 SIMULATEUR CARTE\n";
