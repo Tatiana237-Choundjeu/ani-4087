@@ -1,0 +1,5 @@
+Ce qui varie : Si l'instant venait de l'horloge réelle, sa valeur pourrait changer d'une exécution à l'autre selon le moment où le programme démarre et selon les petites différences de temps d'exécution. Les résultats ne seraient donc pas forcément identiques.
+
+Le remède : Le test utilise une horloge scriptée. Pour chaque image t, il calcule l'instant avec la formule t × p, où p est la période calculée à partir de la cadence. Ainsi, les instants sont toujours les mêmes pour une même entrée.
+
+La preuve : On exécute le même test avec les deux backends en leur donnant les mêmes paramètres et les mêmes images scriptées. On compare ensuite leurs sorties, notamment les positions des deux yeux et les instants. Si les sorties sont identiques octet par octet, les deux backends produisent les mêmes résultats pour ce scénario.
