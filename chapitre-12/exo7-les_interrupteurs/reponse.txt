@@ -1,0 +1,5 @@
+**Le classement :** Le poste le plus coûteux est le post-traitement, avec 1 140 µs. Il est suivi des ombres, qui coûtent 410 µs, puis des textures avec 230 µs et du brouillard avec 30 µs. L'instanciation présente un coût de -1 220 µs. Au total, les postes mesurés représentent 590 µs et le reste non attribué par ces interrupteurs est de 5 530 µs.
+
+**La surprise :** Le coût négatif de l'instanciation signifie que lorsqu'on coupe ce poste, le temps de rendu augmente de 1 220 µs. Autrement dit, l'instanciation aide ici à réduire le temps de rendu, probablement en évitant de répéter de nombreuses opérations ou appels de dessin. Ce n'est donc pas une erreur : ce poste apporte un gain de performance dans cette scène.
+
+**Ce qui dépend des pixels :** Le coût du post-traitement devrait surtout augmenter si l'on monte la résolution, car les effets de post-traitement doivent généralement traiter davantage de pixels. Le coût des ombres peut aussi varier avec la résolution des cartes d'ombre. À l'inverse, des postes comme l'instanciation dépendent davantage du nombre d'objets et des appels de dessin que du nombre de pixels affichés.
