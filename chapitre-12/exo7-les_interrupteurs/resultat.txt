@@ -1,0 +1,16 @@
+| Poste | Calcul | Coût |
+|---|---:|---:|
+| ombres | 6120 - 5710 | 410 |
+| post_traitement | 6120 - 4980 | 1140 |
+| textures | 6120 - 5890 | 230 |
+| instanciation | 6120 - 7340 | -1220 |
+| brouillard | 6120 - 6090 | 30 |
+
+Après le classement décroissant ont a:
+1 post_traitement 1140
+2 ombres 410
+3 textures 230
+4 brouillard 30
+5 instanciation -1220
+TOTAL 590
+RESTE 5530
