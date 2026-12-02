@@ -1,0 +1,5 @@
+**La moyenne :** La moyenne est de 10 650 µs, donc elle reste sous le budget de 11 100 µs. Un rapport qui ne présenterait que cette moyenne pourrait conclure que les performances sont acceptables et que les images respectent globalement le budget. Pourtant, cette conclusion serait trompeuse : 6 images sur 24 dépassent réellement le budget, soit 250 pour mille. La médiane est de 10 050 µs, mais le maximum atteint 14 800 µs.
+
+**Réparties ou groupées :** Les dépassements ne sont pas répartis sur toute la série. Ils apparaissent aux positions 15, 16, 17, 18, 19 et 24. Les cinq images consécutives de 15 à 19 forment la plus longue série. Il y a donc un regroupement net, plutôt qu'une succession de dépassements isolés.
+
+**Une cause possible :** Une charge ponctuelle a pu apparaître pendant cette portion de la séquence, par exemple le chargement d'une ressource, la compilation d'un shader ou l'affichage d'une scène momentanément plus complexe. Cette activité aurait augmenté le temps de rendu pendant plusieurs images consécutives, avant que les performances ne reviennent à un niveau plus habituel.
