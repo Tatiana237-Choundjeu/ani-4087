@@ -1,0 +1,11 @@
+**Les classements :**
+
+Les trois personnes n'ont pas les mêmes préférences. Awa préfère le déplacement continu, suivi du mélange, puis des sauts. Bello préfère les sauts, ensuite le mélange et enfin le déplacement continu. Chen préfère également les sauts, suivis du mélange et du déplacement continu. Ces résultats montrent que les préférences varient d'une personne à l'autre. Cependant, trois personnes ne suffisent pas pour tirer une conclusion générale sur l'ensemble des utilisateurs.
+
+**Le compromis :**
+
+La configuration « melange » occupe la deuxième position chez les trois personnes. Elle représente donc un compromis intéressant, car elle obtient une appréciation relativement bonne auprès de tous les participants. Toutefois, elle ne satisfait pleinement personne puisqu'elle n'est première dans aucun classement. Cela montre qu'il est difficile de trouver un réglage unique qui convienne parfaitement à tout le monde. Il est donc préférable de proposer plusieurs configurations afin que chaque utilisateur puisse choisir celle qui lui convient le mieux.
+
+**L'ordre des essais :**
+
+Les lignes PASSAGE montrent une diminution des moyennes selon l'ordre des essais : 83 au premier passage, 63 au deuxième et 40 au troisième. Cette baisse peut s'expliquer par l'accumulation de la fatigue ou de l'inconfort au cours de l'expérience. La dernière configuration testée peut ainsi être désavantagée, non pas nécessairement à cause de sa qualité, mais parce qu'elle est essayée après les autres. Pour éviter ce biais, il faut varier et équilibrer l'ordre des essais entre les participants. Par exemple, certains peuvent commencer par les sauts, d'autres par le déplacement continu et d'autres par le mélange.
