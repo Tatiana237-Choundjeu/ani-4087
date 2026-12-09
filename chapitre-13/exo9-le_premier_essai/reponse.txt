@@ -1,0 +1,15 @@
+**Le moment d'arrêt :**
+
+L'essai aurait dû être arrêté à la 150e seconde, dès l'apparition du premier signe observable : le silence du participant. En effet, dès qu'un signe de malaise est constaté, l'observateur doit interrompre l'expérience sans attendre l'apparition d'autres symptômes. Pourtant, l'essai a continué jusqu'à 300 secondes, soit 150 secondes de trop.
+
+**La cause probable :**
+
+Le premier signe apparaît pendant un mouvement CONSTANTE, classé comme présentant un risque FAIBLE. Cependant, ce signe peut être la conséquence d'un conflit accumulé précédemment. En effet, le participant a subi 15 secondes d'accélération et 35 secondes de rotation, soit 50 secondes de mouvements à risque FORT ou TRES_FORT avant l'apparition du silence. Le malaise peut donc apparaître avec un certain retard, même lorsque le mouvement en cours présente peu de risques.
+
+**Les trois questions :**
+
+1. À quel moment précis avez-vous commencé à ressentir un inconfort ?
+2. Quel mouvement ou changement avez-vous ressenti juste avant l'apparition de cet inconfort ?
+3. Qu'avez-vous ressenti exactement : vertiges, nausées, fatigue, transpiration ou autre chose ?
+
+La deuxième question donne une réponse particulièrement exploitable, car elle permet de relier le ressenti du participant à un mouvement précis dans le journal de l'expérience. L'observateur peut ainsi identifier les mouvements susceptibles de provoquer le malaise et améliorer les conditions de confort lors des prochains essais.
