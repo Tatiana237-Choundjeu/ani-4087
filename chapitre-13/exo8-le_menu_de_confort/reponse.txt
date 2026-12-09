@@ -1,0 +1,12 @@
+**Mes libellés :**
+
+- Déplacement : « Se téléporter d'un endroit à un autre » ou « Avancer progressivement comme dans la vie réelle ».
+- Rotation : « Tourner par petits angles successifs » ou « Tourner progressivement en accompagnant le mouvement avec la manette ».
+
+**Le lecteur :**
+
+Une personne qui découvre la réalité virtuelle devrait comprendre que le premier choix permet de changer de position sans traverser l'espace, tandis que le second permet d'avancer progressivement. Pour la rotation, elle devrait comprendre qu'elle peut soit tourner par petits mouvements, soit tourner de manière continue. Ces explications permettent de choisir sans avoir besoin de connaître le vocabulaire technique.
+
+**Pourquoi avant :**
+
+Ce menu doit être présenté avant l'entrée dans la salle virtuelle parce que certaines personnes peuvent ressentir des vertiges ou des nausées lorsqu'elles se déplacent dans un environnement virtuel. Elles doivent donc pouvoir choisir les réglages qui leur conviennent avant de commencer. Si le menu est caché dans la salle, une personne qui commence déjà à ressentir un malaise risque d'avoir des difficultés à le chercher et à modifier les paramètres.
