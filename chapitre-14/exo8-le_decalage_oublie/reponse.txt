@@ -1,0 +1,5 @@
+Ce qu'on entend : Aux images 4 à 6, le visiteur a avancé de quatre mètres, mais l'auditeur SANS ne reçoit pas le décalage du monde. Il reste donc à la position de la tête rendue par le casque, comme s'il n'avait pas avancé. La source semble ainsi rester à environ trois mètres devant lui, alors que l'auditeur AVEC tient compte du déplacement et calcule correctement la nouvelle distance. À l'image 5, l'erreur devient encore plus évidente : la source est entendue à gauche par AVEC, mais à droite par SANS.
+
+La correction : Il faut ajouter le décalage du monde à la position de la tête pour obtenir la position réelle de l'auditeur : `long long auditeurX = hx + decalageX; long long auditeurZ = hz + decalageZ;`.
+
+Pourquoi personne ne le signale : Cette erreur ne provoque ni plantage ni message d'erreur parce que le programme continue à effectuer des calculs valides avec des coordonnées numériques. Il utilise simplement une mauvaise position pour l'auditeur. Le système ne détecte donc pas automatiquement l'oubli : il produit des distances et des directions cohérentes avec cette position incorrecte, mais qui ne correspondent pas à la réalité du déplacement du visiteur.
