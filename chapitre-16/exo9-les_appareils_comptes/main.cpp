@@ -60,7 +60,6 @@ bool serieValide(const string& serie) {
     }
 
     string base = serie;
-
     size_t position = serie.find(':');
 
     if (position != string::npos) {
