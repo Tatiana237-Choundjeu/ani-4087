@@ -1,6 +1,7 @@
 #include <iostream>
 #include <set>
 #include <iomanip>
+#include <iterator>
 
 using namespace std;
 
@@ -19,7 +20,6 @@ int main() {
         numeros.insert(numero);
     }
 
-    // Cas particulier : aucun paquet reçu.
     if (numeros.empty()) {
         cout << "RECUS 0\n";
         cout << "DOUBLONS 0\n";
@@ -32,29 +32,53 @@ int main() {
         return 0;
     }
 
-    // Nombre de paquets différents reçus.
     long long recus = static_cast<long long>(numeros.size());
-
-    // Nombre de doublons.
     long long doublons = N - recus;
 
-    // Premier et dernier numéros reçus.
     long long minimum = *numeros.begin();
     long long maximum = *numeros.rbegin();
 
-    // Nombre total de paquets attendus.
     long long attendus = maximum - minimum + 1;
-
-    // Nombre total de paquets perdus.
     long long perdus = attendus - recus;
 
-    // Calcul exact du taux en centièmes de pourcentage.
-    // L'ajout de attendus / 2 permet l'arrondi au plus proche,
-    // avec les demi-centièmes arrondis vers le haut.
+    // Calcul du taux avec un arrondi au centième.
     long long taux = (perdus * 10000 + attendus / 2) / attendus;
 
     // Recherche de la plus longue rafale de pertes.
     long long rafale = 0;
     long long precedent = minimum;
 
-    for (auto it = next(numeros.begin()); it != numeros.end
+    for (auto it = std::next(numeros.begin());
+         it != numeros.end(); ++it) {
+
+        long long manque = *it - precedent - 1;
+
+        if (manque > rafale) {
+            rafale = manque;
+        }
+
+        precedent = *it;
+    }
+
+    // Calcul de la durée maximale du silence.
+    long long silence = (rafale + 1) * I;
+
+    cout << "RECUS " << recus << '\n';
+    cout << "DOUBLONS " << doublons << '\n';
+    cout << "ATTENDUS " << attendus << '\n';
+    cout << "PERDUS " << perdus << '\n';
+
+    cout << "TAUX " << taux / 100 << '.'
+         << setw(2) << setfill('0') << taux % 100 << '\n';
+
+    cout << "RAFALE " << rafale << '\n';
+    cout << "SILENCE " << silence << '\n';
+
+    if (silence > B) {
+        cout << "VERDICT FIGE\n";
+    } else {
+        cout << "VERDICT FLUIDE\n";
+    }
+
+    return 0;
+}
