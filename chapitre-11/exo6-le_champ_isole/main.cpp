@@ -5,13 +5,13 @@
 
 using namespace std;
 
-// Vérifie si un caractère est une lettre, un chiffre ou un underscore.
 bool estCaractereNom(char c)
 {
-    return isalnum(static_cast<unsigned char>(c)) || c == '_';
+    unsigned char caractere = static_cast<unsigned char>(c);
+
+    return isalnum(caractere) || c == '_';
 }
 
-// Recherche un nom entier dans un texte.
 bool contientNom(const string &texte, const string &nom)
 {
     if (nom.empty())
@@ -23,13 +23,20 @@ bool contientNom(const string &texte, const string &nom)
 
     while (position != string::npos)
     {
-        bool debutCorrect = (position == 0) ||
-            !estCaractereNom(texte[position - 1]);
+        bool debutCorrect = true;
+        bool finCorrect = true;
+
+        if (position > 0)
+        {
+            debutCorrect = !estCaractereNom(texte[position - 1]);
+        }
 
         size_t fin = position + nom.size();
 
-        bool finCorrect = (fin == texte.size()) ||
-            !estCaractereNom(texte[fin]);
+        if (fin < texte.size())
+        {
+            finCorrect = !estCaractereNom(texte[fin]);
+        }
 
         if (debutCorrect && finCorrect)
         {
@@ -42,7 +49,6 @@ bool contientNom(const string &texte, const string &nom)
     return false;
 }
 
-// Vérifie si une ligne est un commentaire.
 bool estCommentaire(const string &texte)
 {
     size_t position = 0;
@@ -58,8 +64,10 @@ bool estCommentaire(const string &texte)
 
 int main()
 {
+    char etiquetteC;
     int k;
-    cin >> k;
+
+    cin >> etiquetteC >> k;
 
     vector<string> nomsC(k);
 
@@ -68,8 +76,10 @@ int main()
         cin >> nomsC[i];
     }
 
+    char etiquetteD;
     int m;
-    cin >> m;
+
+    cin >> etiquetteD >> m;
 
     vector<string> nomsD(m);
 
@@ -81,13 +91,11 @@ int main()
     int N;
     cin >> N;
 
-    cin.ignore();
-
     int decisions = 0;
     int fuites = 0;
     int definis = 0;
 
-    for (int l = 1; l <= N; l++)
+    for (int ligne = 1; ligne <= N; ligne++)
     {
         string zone;
         string texte;
@@ -128,13 +136,13 @@ int main()
 
         if ((zone == "BOUCLE" || zone == "SCENE") && contientC)
         {
-            cout << "FUITE " << l << " " << zone << "\n";
+            cout << "FUITE " << ligne << " " << zone << "\n";
             fuites++;
         }
 
         if (zone != "FABRIQUE" && contientD)
         {
-            cout << "DEFINI " << l << " " << zone << "\n";
+            cout << "DEFINI " << ligne << " " << zone << "\n";
             definis++;
         }
     }
