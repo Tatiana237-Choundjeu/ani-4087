@@ -1,6 +1,7 @@
-portable D:/cours/MaSalle 4
-portable D:/cours/MaSalle/cles/ma-cle.jks
-portable C:/Users/moi/cles/ma-cle.jks
-cle_usb F:/ma-cle.jks
-portable C:/Users/moi/cles/copie.jks
-portable C:/Users/moi/cles/mdp.txt
+1 ICI DANS_LE_DEPOT
+2 ICI HORS_DU_DEPOT
+3 AILLEURS HORS_DU_DEPOT
+4 ICI HORS_DU_DEPOT
+ENDROITS 3
+MOT_DE_PASSE_A_COTE
+FICHE_A_REPRENDRE
