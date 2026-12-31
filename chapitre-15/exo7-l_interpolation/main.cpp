@@ -2,6 +2,7 @@
 #include <vector>
 #include <iomanip>
 #include <cmath>
+#include <algorithm>
 
 using namespace std;
 
@@ -69,8 +70,6 @@ int main()
         }
 
         double xBrut = poses[indice].x;
-        double lBrut = poses[indice].l;
-
         double xLisse;
         double lLisse;
 
@@ -105,17 +104,21 @@ int main()
             lLisse = normaliserLacet(A.l + f * ecart);
         }
 
+        double sautBrut = 0.0;
+        double sautLisse = 0.0;
+
         if (i > 0)
         {
-            double sautBrut = abs(xBrut - precedentBrut);
-            double sautLisse = abs(xLisse - precedentLisse);
+            sautBrut = abs(xBrut - precedentBrut);
+            sautLisse = abs(xLisse - precedentLisse);
 
             sautMaxBrut = max(sautMaxBrut, sautBrut);
             sautMaxLisse = max(sautMaxLisse, sautLisse);
         }
 
-        cout << u
-             << " BRUT " << xBrut << " " << lBrut
+        cout << defaultfloat
+             << u
+             << " BRUT " << poses[indice].x << " " << poses[indice].l
              << " LISSE " << fixed << setprecision(1)
              << xLisse << " " << lLisse << '\n';
 
