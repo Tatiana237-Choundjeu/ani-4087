@@ -1,0 +1,5 @@
+La relation : Le nombre d'emprunts réussis doit être égal au nombre de libérations lorsque toutes les trames terminent correctement leur exécution. La différence entre ces deux nombres permet de détecter les emprunts qui n'ont pas été libérés. Une image encore empruntée peut provoquer le refus des emprunts suivants et bloquer la chaîne de rendu.
+
+Mes trois nombres : Après avoir instrumenté ma boucle de rendu et l'avoir exécutée pendant une minute, j'ai obtenu [A] emprunts réussis, [B] emprunts refusés et [C] libérations. L'écart entre les emprunts réussis et les libérations est de [A - C]. Ces compteurs permettent de surveiller le bon fonctionnement de la chaîne.
+
+Le chemin qui fuit : Une fuite peut se produire lorsqu'une fonction emprunte une image, commence le traitement de la trame, puis quitte la fonction prématurément sans appeler la fonction de libération. Pour corriger ce problème, chaque chemin de sortie doit garantir la libération de l'image empruntée, même lorsqu'une erreur ou une sortie anticipée se produit.
