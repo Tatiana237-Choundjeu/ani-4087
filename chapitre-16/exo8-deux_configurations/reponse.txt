@@ -1,0 +1,5 @@
+Ce que j'ai mesuré : La taille du paquet en configuration de mise au point est de [valeur] Ko, tandis que celle en configuration livrable est de [valeur] Ko. Le temps de démarrage est de [valeur] ms en mise au point et de [valeur] ms en livrable. Pour mesurer le démarrage, j'ai chronométré le temps entre le lancement de l'application et le moment où elle devient opérationnelle, en répétant plusieurs fois l'opération.
+
+Les fausses alertes : Si je m'étais uniquement basé sur la configuration de mise au point, j'aurais considéré la scène 2 comme un problème de performance, puisque son temps dépasse le budget de 90 images par seconde. J'aurais donc consacré du temps à optimiser cette scène. Pourtant, en configuration livrable, elle respecte le budget. Ce travail d'optimisation aurait donc été inutile.
+
+On mesure ce qu'on livre : Désormais, je privilégierai les mesures en configuration livrable pour évaluer les performances de mon application. C'est cette configuration qui sera réellement utilisée par les utilisateurs. Mesurer uniquement la configuration de mise au point pourrait conduire à de fausses alertes et à des optimisations inutiles.
