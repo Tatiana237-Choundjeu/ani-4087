@@ -12,16 +12,28 @@ struct Appareil {
     string abi;
 };
 
-// Supprime les séquences ANSI de couleur.
+// Supprime les séquences de couleur ANSI.
 string retirerCouleurs(const string& ligne) {
     string resultat;
 
     for (size_t i = 0; i < ligne.size(); ++i) {
-        if (ligne[i] == '\033' &&
-            i + 1 < ligne.size() &&
-            ligne[i + 1] == '[') {
+        size_t debut = string::npos;
 
-            size_t j = i + 2;
+        // Véritable caractère ESC suivi de '['.
+        if (static_cast<unsigned char>(ligne[i]) == 27 &&
+            i + 1 < ligne.size() && ligne[i + 1] == '[') {
+            debut = i + 2;
+        }
+        // Représentation textuelle ^[[.
+        else if (ligne[i] == '^' &&
+                 i + 2 < ligne.size() &&
+                 ligne[i + 1] == '[' &&
+                 ligne[i + 2] == '[') {
+            debut = i + 3;
+        }
+
+        if (debut != string::npos) {
+            size_t j = debut;
 
             while (j < ligne.size() &&
                    (isdigit(static_cast<unsigned char>(ligne[j])) ||
@@ -41,23 +53,23 @@ string retirerCouleurs(const string& ligne) {
     return resultat;
 }
 
-// Vérifie si un numéro de série est valide.
+// Vérifie la validité d'un numéro de série.
 bool serieValide(const string& serie) {
     if (serie.empty()) {
         return false;
     }
 
-    size_t positionDeuxPoints = serie.find(':');
     string base = serie;
 
-    // Vérification de l'éventuel port.
-    if (positionDeuxPoints != string::npos) {
-        if (serie.find(':', positionDeuxPoints + 1) != string::npos) {
+    size_t position = serie.find(':');
+
+    if (position != string::npos) {
+        if (serie.find(':', position + 1) != string::npos) {
             return false;
         }
 
-        base = serie.substr(0, positionDeuxPoints);
-        string port = serie.substr(positionDeuxPoints + 1);
+        base = serie.substr(0, position);
+        string port = serie.substr(position + 1);
 
         if (port.empty()) {
             return false;
@@ -70,17 +82,17 @@ bool serieValide(const string& serie) {
         }
     }
 
-    bool contientAlphanumerique = false;
+    bool alphanumerique = false;
 
     for (char c : base) {
         if (isalnum(static_cast<unsigned char>(c))) {
-            contientAlphanumerique = true;
+            alphanumerique = true;
         } else if (c != '.' && c != '_' && c != '-') {
             return false;
         }
     }
 
-    return contientAlphanumerique;
+    return alphanumerique;
 }
 
 int main() {
@@ -92,10 +104,10 @@ int main() {
     int prets = 0;
     bool unauthorized = false;
     bool offline = false;
-
-    string premiereSeriePrete;
-    string premiereAbiPrete;
     bool abiMelangees = false;
+
+    string premiereSerie;
+    string premiereAbi;
 
     while (getline(cin, ligne)) {
         ligne = retirerCouleurs(ligne);
@@ -130,9 +142,9 @@ int main() {
             ++prets;
 
             if (prets == 1) {
-                premiereSeriePrete = appareil.serie;
-                premiereAbiPrete = appareil.abi;
-            } else if (appareil.abi != premiereAbiPrete) {
+                premiereSerie = appareil.serie;
+                premiereAbi = appareil.abi;
+            } else if (appareil.abi != premiereAbi) {
                 abiMelangees = true;
             }
         } else if (appareil.etat == "unauthorized") {
@@ -162,8 +174,8 @@ int main() {
     } else if (abiMelangees) {
         cout << "ABI_MELANGEES\n";
     } else {
-        cout << "CIBLE " << premiereSeriePrete
-             << " " << premiereAbiPrete << "\n";
+        cout << "CIBLE " << premiereSerie
+             << " " << premiereAbi << "\n";
     }
 
     return 0;
